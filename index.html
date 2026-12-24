@@ -119,7 +119,7 @@ function render(){
  if(tab==='KPI'&&who==='*')h=reviewTabel(sel);
  else if(tab==='KPI'){
   const r=status(who), k=kategori(S.total);
-  h=`<div class="box"><span class="big">${S.total.toFixed(1)}%</span> ${k[0]}, bonus cair ${k[1]}% ${r.status==='Completed'?'':'<span class="mute">(sementara)</span>'}${S.bobot!==100?`<br><b class="bad">Total bobot ${S.bobot}%, seharusnya 100%.</b>`:''}</div>`+reviewTabel(sel)+
+  h=`<div class="box"><span class="big">${S.total.toFixed(1)}%</span> ${k[0]} ${r.status==='Completed'?'':'<span class="mute">(sementara)</span>'}${S.bobot!==100?`<br><b class="bad">Total bobot ${S.bobot}%, seharusnya 100%.</b>`:''}</div>`+reviewTabel(sel)+
    table(['Indikator','Target','Realisasi','Capaian','Bobot','Nilai','Data'],S.rows.map(x=>[esc(x.kode+' '+x.indikator),esc(x.target),pct(x.real),(x.cap*100).toFixed(1)+'%',esc(x.bobot)+'%',x.nilai.toFixed(1),'<button data-go="1">Lihat / ubah</button>']));
  }
  if(KEY[tab]){
